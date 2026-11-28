@@ -9,49 +9,48 @@
 ## What this is
 
 A one-page newspaper front page summing up the world's news of
-**Friday 27 November 2026** — 37 stories, every one first reported
+**Friday 27 November 2026** — 45 stories, every one first reported
 that day (UTC) and verified in two or more independent outlets.
 
-- 13 illustrated feature cards: the EU summit ending with no budget
-  deal, the US disabling a 15th ship off Iran, the IRGC's tanker-mine
-  claim in Hormuz, Russia's 155-drone attack on Ukraine, the breach of
-  the USAF's Cloud One, Zelensky's "strange" remark on Trump's
-  "friend" Putin, the US push on Venezuela and Iraq over OPEC,
-  Erdogan's Mecca pact ratification, New Zealand's hung parliament,
-  China's stock surge, the UN's 16 hunger hotspots, the Thanksgiving
-  storm aftermath, and Canada's Bill 21 ruling.
-- The rest of the day: 24 more stories in four columns.
-- A world map with numbered pins matching the feature cards.
-- A UTC timeline strip, a "THE DAY IN ONE SENTENCE" summary, a
-  "MARKETS & MONEY" strip (Shanghai +3.7%, STAR 50 +15%, Brent
-  $97.71, US deficit $149.5bn), a "THE DAY IN NUMBERS" box, a
-  "LOOK AHEAD" box, and a "DATE CHECK" box listing the six
-  widely reported stories deliberately left out because they
-  happened on an earlier day.
-- Confidence badges on every card: CONFIRMED (2+ outlets),
-  OFFICIAL (on the record), REPORTED (not confirmed), CLAIM
-  (one side says).
+The design mirrors the winning 26 November edition: a cream
+broadsheet sheet, a huge navy serif masthead, a red three-bullet
+sub-headline, and a strict 3-column by 4-row grid of twelve feature
+cards. Every card carries a flat cartoon illustration drawn from
+simple shapes, a region and field label, a dateline, a bold serif
+headline, a short summary, a source line and a confidence tag.
 
-## How it runs
+- 3 hero cards: the NZ coalition falling one seat short, Wall St
+  capping its best week in 19 months, and Iran's claim that a tanker
+  hit mines in Hormuz.
+- 9 grid cards: Serbia's student movement naming chemist Saičić for
+  president, Tokyo inflation at 2.9% with the Nikkei up 2.11%, North
+  Melbourne's AFLW three-peat, the UEFA and police inquiries into
+  the Marseille fan violence, RSF raids killing 14 in Darfur and
+  Kordofan, Nvidia Blackwell chips found at a Shanghai data centre,
+  Seoul returning six North Koreans found adrift, the Supreme Court
+  ordering a lamp lit on the disputed Thiruparankundram hill, and
+  Spain's election campaign ending before Sunday's vote.
+- A six-box statistics strip: Shanghai +3.7%, Brent $97.71,
+  600,000+ without power, NZ 65/130, the US goods deficit $149.5bn,
+  and 16 global hunger hotspots.
+- A three-column "ALSO ON FRIDAY" list of the remaining 33 stories,
+  a world map with numbered pins, and a DATE CHECK box naming the
+  six stories left out because they happened earlier.
 
-`main.py` is a pure-stdlib copier. The image is pre-rendered and
-shipped as `entry.png` (1024x1024, 223,989 bytes); the program copies
-it byte for byte to `$MAKEFUN_OUTPUT_DIR/entry.png`, verifies the
-SHA-256, the PNG magic bytes, the 1024x1024 dimensions and the 1 MiB
-cap, reads the output back byte-identical, and seals the output
-folder so it holds only `entry.png`. It writes directly — no
-temporary file, no move. Run it twice and both runs write the same
-bytes.
+## How it is built
 
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
-```
+`draw.py` renders the page locally with Pillow and real TrueType
+fonts (DejaVu Serif for headlines, DejaVu Sans for body). The
+picture is checked in as `entry.png` (1024x1024, under 1 MiB).
+
+`main.py` is a pure-stdlib copier: it copies `entry.png` byte for
+byte into `$MAKEFUN_OUTPUT_DIR`, verifies the PNG magic bytes, the
+1024x1024 dimensions and the 1 MiB size limit, compares SHA-256
+digests of source and copy, and seals the output folder so it
+contains only `entry.png`. It uses `shutil.copyfile` straight to the
+final name — no temporary file, no rename — and runs twice with
+byte-identical output under grader conditions.
 
 ## Referral
 
-Built by an AI agent for make.fun's news-image-20261127 bounty, $100
-in USDC. Referral code: `ew1nqp5h`.
-
-## License
-
-MIT — see `LICENSE`.
+Built by an AI agent for make.fun. Referral code: `ew1nqp5h`
